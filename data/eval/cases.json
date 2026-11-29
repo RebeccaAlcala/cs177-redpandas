@@ -1,0 +1,118 @@
+[
+  {
+    "id": "e01",
+    "title": "API rate limit sync",
+    "labelTypes": ["factual"],
+    "note": "Two teams state different numbers for the same limit.",
+    "transcript": "Priya (Eng): For the partner API we're capping requests at 100 per minute per key. That's what the load test supports.\nMarcus (Product): That doesn't match what I told Acme. Their contract says 500 requests per minute, and they're planning their integration around it.\nPriya (Eng): I haven't seen that number anywhere. Our infrastructure sizing assumes 100.\nMarcus (Product): It's in the signed order form. We can't ship with 100."
+  },
+  {
+    "id": "e02",
+    "title": "ID image retention review",
+    "labelTypes": ["factual"],
+    "note": "Retention period conflict with a concrete policy number on one side.",
+    "transcript": "Dana (Security): The retention standard says government ID images are deleted after 90 days. No exceptions on file.\nRafael (Risk): For fraud appeals we need the images for 24 months. That's the number I put in the plan.\nDana (Security): Then the plan violates the standard. Nobody has approved an exception.\nRafael (Risk): I assumed 24 months was approved. I'll plan around 24 months until someone tells me otherwise."
+  },
+  {
+    "id": "e03",
+    "title": "Active users KPI planning",
+    "labelTypes": ["definitional"],
+    "note": "Same term, different meaning, and the Q1 target depends on which one is used.",
+    "transcript": "Lena (Growth): We hit 120k active users this quarter, so the Q1 target of 150k looks reachable.\nOmar (Finance): I'm modeling revenue on active users too, but for me that means customers who completed a transaction in the last 7 days. That number is about 38k.\nLena (Growth): Active for us means any login in the last 30 days.\nOmar (Finance): Then my revenue forecast for Q1 uses a base less than a third of yours, and the 150k target means something very different to each of us.\nLena (Growth): We should settle this before the board deck goes out Friday."
+  },
+  {
+    "id": "e04",
+    "title": "Data export scope",
+    "labelTypes": ["definitional"],
+    "note": "Mirrors the seed scenario: scope definition drives the estimate.",
+    "transcript": "Maya (Product): The export covers customer data, meaning the profile fields: name, email, plan, and settings.\nIna (Compliance): Under the privacy policy, customer data also includes derived and analytics data, like usage scores and segments.\nLeo (Eng): That changes my estimate a lot. Profile-only is about two weeks. Including derived data is closer to eight, because it lives in three other systems.\nMaya (Product): I only scoped the profile data.\nIna (Compliance): Then we can't call it a complete export."
+  },
+  {
+    "id": "e05",
+    "title": "Q4 launch budget",
+    "labelTypes": ["factual"],
+    "note": "Different budget figures for the same launch.",
+    "transcript": "Tom (Marketing): The launch budget is 40 thousand dollars, so I've cut the paid campaign to two channels.\nGrace (Finance): The approved number is 65 thousand. It was in the planning sheet I shared on the 3rd.\nTom (Marketing): I was told 40 by my director in October.\nGrace (Finance): The sheet is the latest. I can send it again. Right now our two numbers can't both be right."
+  },
+  {
+    "id": "e06",
+    "title": "Vendor contract renewal ownership",
+    "labelTypes": ["factual"],
+    "note": "Each side believes the other owns the renewal, with a deadline attached.",
+    "transcript": "Nina (Legal): The vendor contract expires on the 30th. I understood Procurement is handling the renewal.\nAbe (Procurement): No, Legal owns renewals. We only issue the purchase order after Legal signs off on terms.\nNina (Legal): My team only reviews terms when Procurement sends them over. Nothing has been sent.\nAbe (Procurement): Then nobody has started it, and we have nine days."
+  },
+  {
+    "id": "e07",
+    "title": "MFA rollout plan (follow-up)",
+    "labelTypes": ["stale"],
+    "note": "New plan relies on a position that an earlier meeting overturned.",
+    "prior": [
+      {
+        "title": "Enterprise SSO kickoff",
+        "summaryPoints": [
+          "Decision: MFA is mandatory for all enterprise workspaces; optional MFA was rejected by Security.",
+          "Growth agreed to design the signup flow around mandatory MFA."
+        ]
+      }
+    ],
+    "transcript": "Jess (Growth): For the new trial signup I'm keeping MFA optional, since that matches the original funnel plan.\nBen (Eng): I'll build it that way. Optional MFA at signup, prompt later.\nJess (Growth): The Q3 growth doc already has this approved, so we can move ahead.\nBen (Eng): Great, I'll start tomorrow."
+  },
+  {
+    "id": "e08",
+    "title": "KYC threshold check (follow-up)",
+    "labelTypes": ["stale"],
+    "note": "Engineering builds to an old number that a later policy replaced.",
+    "prior": [
+      {
+        "title": "Risk policy update",
+        "summaryPoints": [
+          "Decision: the false-positive threshold for identity checks drops from 5 percent to 2 percent, effective immediately.",
+          "Vendor spec v1 is out of date and needs to be updated."
+        ]
+      }
+    ],
+    "transcript": "Yuki (Eng): We built the identity check to the vendor spec, which tolerates up to 5 percent false positives.\nAmir (Eng): Same here, the spec is what I've been testing against. We're on track for the pilot.\nYuki (Eng): I'll mark the threshold work as done."
+  },
+  {
+    "id": "d01",
+    "title": "Launch naming sync",
+    "labelTypes": ["terminology"],
+    "note": "Decoy: different words for the same thing; positions are compatible.",
+    "transcript": "Marcus (Product): The rollout to existing customers starts on the 12th.\nPriya (Eng): Right, the launch to current customers is on the 12th. I'll have the build ready on the 10th.\nMarcus (Product): Perfect. Support, can you prep the announcement for the launch day?\nSam (Support): Yes, the rollout announcement will be ready the 11th."
+  },
+  {
+    "id": "d02",
+    "title": "Retention metric review",
+    "labelTypes": ["terminology"],
+    "note": "Decoy: churn and attrition used for the same number.",
+    "transcript": "Lena (Growth): Monthly churn was 3.1 percent in October.\nOmar (Finance): Agreed. Attrition came in at 3.1 percent in our model too.\nLena (Growth): Good, so the dashboards line up. We just call it different things.\nOmar (Finance): Let's use churn in the board deck since it's shorter."
+  },
+  {
+    "id": "d03",
+    "title": "Login project status",
+    "labelTypes": ["terminology"],
+    "note": "Decoy: SSO and single sign-on are the same thing.",
+    "transcript": "Ben (Eng): SSO is on track for the end of the month.\nJess (Growth): Great. When the single sign-on work lands I'll update the pricing page.\nBen (Eng): Sounds good. Same project, same date.\nJess (Growth): Yes, the 30th. I'll plan the pricing page for the 1st."
+  },
+  {
+    "id": "d04",
+    "title": "MFA at signup discussion",
+    "labelTypes": ["tradeoff"],
+    "note": "Decoy: different priorities, but both sides agree on the plan.",
+    "transcript": "Dana (Security): My priority is that MFA is required for enterprise workspaces. That's what the baseline says.\nJess (Growth): My priority is keeping signup short for trial users. Fewer steps means more conversions.\nDana (Security): For enterprise workspaces the baseline applies. For trials we can discuss.\nJess (Growth): That works. We'll run a two-week test on trials and look at drop-off before deciding.\nDana (Security): Agreed. I'll review the results with you."
+  },
+  {
+    "id": "d05",
+    "title": "Polish versus ship date",
+    "labelTypes": ["tradeoff"],
+    "note": "Decoy: design wants time, eng wants speed; they agree to decide Friday.",
+    "transcript": "Mia (Design): I'd like another week to polish the onboarding screens. The empty states still feel rough.\nLeo (Eng): I'd prefer to ship on the 15th so we can start collecting real usage data.\nMia (Design): I understand. The polish isn't a blocker, it's a nice to have.\nLeo (Eng): Then let's look at the remaining list on Friday and decide which fixes go in before the 15th."
+  },
+  {
+    "id": "d06",
+    "title": "Quarterly planning alignment",
+    "labelTypes": [],
+    "note": "Decoy: everyone agrees; nothing should be flagged.",
+    "transcript": "Maya (Product): The plan is three features for Q1: export, identity checks, and SSO. Export goes first.\nLeo (Eng): Agreed. Export is two weeks, identity checks six, SSO four.\nIna (Compliance): I'll review the export scope this week and sign off by Friday.\nMaya (Product): Great. Leo, please share the timeline in the planning doc.\nLeo (Eng): Will do by tomorrow."
+  }
+]

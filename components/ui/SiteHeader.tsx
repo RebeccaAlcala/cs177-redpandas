@@ -31,6 +31,8 @@ export async function SiteHeader() {
           <NavLink href="/features">Features</NavLink>
           <NavLink href="/decisions">Decisions</NavLink>
           <NavLink href="/conflicts">Conflicts</NavLink>
+          <NavLink href="/alignment">Alignment</NavLink>
+          <NavLink href="/evaluation">Evaluation</NavLink>
           {user ? <NavLink href="/record">Record</NavLink> : null}
         </nav>
 

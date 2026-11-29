@@ -6,6 +6,7 @@
 // Uses plain fetch against the Messages API, mirroring lib/ai/generate.ts.
 
 import type { LiveAnalysis, PriorMeetingContext } from "./analysis-types";
+import { isConflictType } from "../conflict-meta";
 
 const DEFAULT_MODEL = "claude-sonnet-5-5";
 
@@ -21,6 +22,28 @@ From a raw transcript you extract:
   on a concrete point (a number, a policy, a commitment); ~0.5 = a soft or possible
   disagreement; below 0.4 = likely just different emphasis or wording rather than a
   true conflict. Use the full range so a reader can filter by it.
+  A conflict is MEANINGFUL only if (1) both sides are about the same thing, (2) both
+  cannot be true, or they imply incompatible actions, and (3) it affects a decision,
+  number, deadline, or owner. Classify each one with "type":
+    "factual"      different numbers, facts, or policies for the same thing.
+    "definitional" the same term used with different meanings, where the difference
+                   changes a decision or an estimate.
+    "stale"        a claim that contradicts a newer document, policy, or an overturned
+                   decision that someone is still relying on.
+    "tradeoff"     different priorities with no contradiction (e.g. security wants a
+                   control, growth wants less friction). Give it significance 0.5 or
+                   lower.
+    "terminology"  different words for compatible positions. Prefer to list these
+                   under confusions instead; if you do report one, significance 0.3
+                   or lower.
+  Also give "impact": one sentence on what breaks or gets decided wrongly if it stays
+  unresolved.
+- revisitedDecisions: decisions made in the PRIOR MEETINGS that people in the new
+  transcript re-open, re-debate, or ask to decide again. Give the decision in one
+  sentence and the exact prior meeting title. Empty if there are no prior meetings or
+  nothing is re-opened.
+- clarifications: a whole number, how many times someone stopped to ask what a term,
+  number, or earlier decision meant, or asked for something to be re-explained.
 - unsourcedClaims: statements asserted as fact with no evidence, source, data, or
   document behind them. Say briefly why it is unsupported.
 - confusions: terms or points left ambiguous or that different people seem to
@@ -43,9 +66,11 @@ Respond with ONLY a JSON object, no prose and no code fences, in exactly this sh
 {
   "summaryPoints": ["..."],
   "actionItems": [{ "text": "...", "owner": "optional name" }],
-  "conflicts": [{ "title": "...", "teamA": "...", "teamB": "...", "explanation": "...", "quoteA": "...", "quoteB": "...", "significance": 0.0, "sourceMeeting": "optional exact prior meeting title" }],
+  "conflicts": [{ "title": "...", "type": "factual|definitional|stale|tradeoff|terminology", "impact": "...", "teamA": "...", "teamB": "...", "explanation": "...", "quoteA": "...", "quoteB": "...", "significance": 0.0, "sourceMeeting": "optional exact prior meeting title" }],
   "unsourcedClaims": [{ "text": "...", "why": "..." }],
-  "confusions": [{ "text": "...", "term": "optional term" }]
+  "confusions": [{ "text": "...", "term": "optional term" }],
+  "revisitedDecisions": [{ "decision": "...", "priorMeeting": "exact prior meeting title" }],
+  "clarifications": 0
 }`;
 
 // Build a compact context block from prior meetings. Transcripts are truncated
@@ -115,6 +140,8 @@ function coerce(raw: unknown): LiveAnalysis {
         const it = (c ?? {}) as Record<string, unknown>;
         return {
           title: str(it.title),
+          type: isConflictType(it.type) ? it.type : undefined,
+          impact: optStr(it.impact),
           teamA: optStr(it.teamA),
           teamB: optStr(it.teamB),
           explanation: str(it.explanation),
@@ -137,7 +164,20 @@ function coerce(raw: unknown): LiveAnalysis {
         return { text: str(it.text), term: optStr(it.term) };
       })
       .filter((c) => c.text.trim().length > 0),
+    revisitedDecisions: arr(o.revisitedDecisions)
+      .map((r) => {
+        const it = (r ?? {}) as Record<string, unknown>;
+        return { decision: str(it.decision), priorMeeting: optStr(it.priorMeeting) };
+      })
+      .filter((r) => r.decision.trim().length > 0),
+    clarifications: wholeNumber(o.clarifications),
   };
+}
+
+// Non-negative whole number, 0 when missing or malformed.
+function wholeNumber(v: unknown): number {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
+  return Number.isFinite(n) && n > 0 ? Math.min(200, Math.round(n)) : 0;
 }
 
 export async function analyzeTranscript(

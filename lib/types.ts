@@ -2,6 +2,8 @@
 // Owned by workstream 1. Copied from docs/CONTRACT.md. Additive changes only,
 // and only after telling the team.
 
+import type { ConflictType } from "./conflict-meta";
+
 export type TeamId = "product" | "compliance" | "risk" | "security" | "eng" | "growth";
 export type SourceType = "meeting" | "slack" | "doc";
 
@@ -86,6 +88,8 @@ export interface Conflict {
   id: string;            // "x_002"
   featureId: string;
   title: string;         // "Product and Compliance define 'customer data' differently"
+  type?: ConflictType;   // taxonomy, see lib/conflict-meta.ts
+  impact?: string;       // what breaks if this stays unresolved
   teamA: TeamId;
   teamB: TeamId;
   claimAId: string;
