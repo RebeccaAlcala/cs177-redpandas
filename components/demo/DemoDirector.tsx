@@ -206,13 +206,13 @@ export function DemoDirector() {
       }
       router.push("/login");
       await waitFor(() => qs('input[name="name"]'));
-      await wait(3000);
+      await wait(3800);
       setCard(null);
       await wait(500);
       setCursor({ x: window.innerWidth * 0.78, y: window.innerHeight * 0.66, pulse: 0 });
 
       // 1. Sign in
-      say(1, "Sign in", "No passwords. No fuss.");
+      say(1, "Sign in", "Maya is a product manager. Today she is running a pilot-readiness meeting.");
       await typeInto(qs<HTMLInputElement>('input[name="name"]')!, "Maya Chen");
       await typeInto(qs<HTMLInputElement>('input[name="email"]')!, "maya@acme.com");
       await click(qs('main form button[type="submit"]')!);
@@ -220,10 +220,10 @@ export function DemoDirector() {
       // 2. Record
       const titleInput = await waitFor(() => qs<HTMLInputElement>('input[placeholder^="Meeting title"]'));
       await wait(500);
-      say(2, "Hit record", "Paper Trail listens while your team talks.");
+      say(2, "Record", "Paper Trail records the meeting and labels who said what, and which team they are on.");
       await typeInto(titleInput, DEMO_TITLE, 32);
       await click(await waitFor(() => findByText("button", "Start recording")));
-      say(2, "Hit record", "A Risk × Engineering pilot-readiness check, live.");
+      say(2, "Record", "Risk and Engineering are deciding whether to launch an identity-check pilot.");
       for (let i = 0; i < DEMO_LINES.length; i++) {
         window.dispatchEvent(new CustomEvent("mst:demo-line", { detail: DEMO_LINES[i] }));
         await wait(1300);
@@ -231,16 +231,16 @@ export function DemoDirector() {
       await click(await waitFor(() => findByText("button", "Stop recording")));
 
       // 3. Summarize
-      say(3, "One click to summarize", "The AI reads between the lines…");
+      say(3, "Catch", "When the meeting ends, the AI flags when two teams say different things.");
       await click(await waitFor(() => findByText("button", "Summarize with AI")));
       const conflictsTitle = await waitFor(() => deepestWithText("Conflicts detected"), 15000);
-      say(3, "⚠ Conflict flagged", "Risk says 2%. Engineering built to 5%.", true);
+      say(3, "⚠ Conflict caught", "Risk’s policy caps false positives at 2%. Engineering built to 5%.", true);
       await spotlight(conflictsTitle.closest<HTMLElement>('[class*="rounded"]') ?? conflictsTitle);
       await wait(3400);
       clearSpot();
 
       // 4. Conflicts + source
-      say(4, "Every conflict, both sides", "With receipts.");
+      say(4, "Trace", "Every conflict shows both sides, and where each claim came from.");
       await click(headerLink("/conflicts")!);
       const importBtn = await waitFor(
         () => findByText("button", "Import meeting data") ?? findByText("h2", "Risk requires a 2%"),
@@ -254,20 +254,20 @@ export function DemoDirector() {
       clearSpot();
       const badges = Array.from(li.querySelectorAll<HTMLElement>('button[aria-haspopup="dialog"]'));
       if (badges.length > 0) {
-        say(4, "One click shows the source", "The vendor spec says 5%.");
+        say(4, "Trace every claim to its source", "Engineering followed a vendor spec that says 5%.");
         await click(badges[badges.length - 1]);
         await waitFor(() => openSourcePanel());
         await wait(3300);
         await click(await waitFor(() => openPanelClose()));
         if (badges.length > 1) {
-          say(4, "…and Risk Policy v4 says 2%", "Now everyone can see why.");
+          say(4, "Trace every claim to its source", "Risk Policy v4 says 2%. Now both teams can see why they disagree.");
           await click(badges[0]);
           await waitFor(() => openSourcePanel());
           await wait(2500);
           await click(await waitFor(() => openPanelClose()));
         }
       }
-      say(4, "Track it to resolved", "Open → Acknowledged → Resolved.");
+      say(5, "Decide", "The team picks the right answer and marks the conflict resolved.");
       const resolvedBtn = Array.from(li.querySelectorAll<HTMLElement>("button")).find(
         (b) => b.textContent?.trim() === "Resolved",
       );
@@ -280,7 +280,7 @@ export function DemoDirector() {
       await wait(1100);
 
       // 5. Decisions
-      say(5, "Decisions, with their paper trail", "The sources and the exact discussion behind each one.");
+      say(5, "Decide", "Paper Trail saves why: the sources and the discussion behind each decision.");
       await click(headerLink("/decisions")!);
       const decisionLink = await waitFor(() => qs<HTMLAnchorElement>('a[href="/decisions/d_003"]'));
       await click(decisionLink);
@@ -290,7 +290,7 @@ export function DemoDirector() {
       await wait(3300);
 
       // 6. Alignment
-      say(6, "Are teams getting aligned?", "Time to resolve, re-opened decisions, flags that held up.");
+      say(6, "Measure alignment", "How fast conflicts get resolved, and how often decisions get re-opened.");
       await click(headerLink("/alignment")!);
       const tile = await waitFor(() => deepestWithText("Median time to resolve"), 8000).catch(() => null);
       if (tile) {
@@ -421,7 +421,18 @@ export function DemoDirector() {
         </div>
         <h1 className="font-display text-6xl font-medium tracking-tight">{BRAND}</h1>
         <p className="mt-4 text-2xl text-gray-200">{TAGLINE}</p>
-        <p className="mt-2 text-base text-gray-400">{card === "end" ? "Every claim, traced to its source." : SUBLINE}</p>
+        {card === "end" ? (
+          <p className="mt-6 flex gap-3 text-lg font-medium text-gray-300">
+            {["Record", "Catch", "Trace", "Decide"].map((w, i) => (
+              <span key={w} className="flex items-center gap-3">
+                {i > 0 ? <span className="text-gray-600">·</span> : null}
+                {w}
+              </span>
+            ))}
+          </p>
+        ) : (
+          <p className="mt-3 max-w-xl text-center text-lg text-gray-400">{SUBLINE}</p>
+        )}
       </div>
     </>
   );

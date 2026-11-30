@@ -8,7 +8,7 @@ import type { LiveAnalysis } from "./ai/analysis-types";
 
 export const BRAND = "Paper Trail";
 export const TAGLINE = "Know what was decided, and why.";
-export const SUBLINE = "Meetings that show their work.";
+export const SUBLINE = "Records your meetings, flags conflicts between teams, and traces every claim to its source.";
 
 // sessionStorage flag: true only while the autopilot is running. The recorder
 // reads it to skip the microphone and the live AI call, so the take is
