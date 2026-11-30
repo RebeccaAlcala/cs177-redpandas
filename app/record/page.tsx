@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { AnalysisView } from "@/components/record/AnalysisView";
 import type { LiveAnalysis } from "@/lib/ai/analysis-types";
 import { saveMeeting, newMeetingId, loadMeetings } from "@/lib/local-meetings";
+import { DEMO_ANALYSIS, isDemoMode } from "@/lib/demo-script";
 
 // Minimal typing for the Web Speech API (not in the TS DOM lib).
 type SpeechResult = { 0: { transcript: string }; isFinal: boolean };
@@ -58,6 +59,7 @@ export default function RecordPage() {
   const [composer, setComposer] = useState("");
   const [recording, setRecording] = useState(false);
   const [supported, setSupported] = useState(false);
+  const [demoActive, setDemoActive] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<LiveAnalysis | null>(null);
@@ -69,7 +71,18 @@ export default function RecordPage() {
 
   useEffect(() => {
     setSupported(getRecognitionCtor() !== null);
+    // Autopilot demo (components/demo/DemoDirector.tsx): show the record controls
+    // even without a mic, and accept scripted lines as if they were spoken.
+    setDemoActive(isDemoMode());
+    const onDemoLine = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === "string" && text.trim()) {
+        setLines((prev) => [...prev, makeLine(text)]);
+      }
+    };
+    window.addEventListener("mst:demo-line", onDemoLine);
     return () => {
+      window.removeEventListener("mst:demo-line", onDemoLine);
       recordingRef.current = false;
       recognitionRef.current?.stop();
     };
@@ -90,6 +103,13 @@ export default function RecordPage() {
   }
 
   function startRecording() {
+    if (isDemoMode()) {
+      // Demo: look like we are recording; the director feeds the lines in.
+      setError(null);
+      recordingRef.current = true;
+      setRecording(true);
+      return;
+    }
     const Ctor = getRecognitionCtor();
     if (!Ctor) return;
     setError(null);
@@ -167,6 +187,13 @@ export default function RecordPage() {
     }
     setLoading(true);
     try {
+      if (isDemoMode()) {
+        // Demo: a canned summary after a short "thinking" pause. Nothing is saved
+        // and no AI call is made, so every take is identical.
+        await new Promise((r) => setTimeout(r, 2200));
+        setAnalysis(DEMO_ANALYSIS);
+        return;
+      }
       // Send earlier recordings as context so the AI can catch contradictions
       // with prior meetings and cite which meeting the earlier claim came from.
       const priorMeetings = loadMeetings()
@@ -232,7 +259,7 @@ export default function RecordPage() {
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        {supported ? (
+        {supported || demoActive ? (
           recording ? (
             <Button variant="secondary" onClick={stopRecording}>
               <span className="mr-2 inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
