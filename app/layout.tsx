@@ -21,7 +21,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Meeting Source Tracer",
+  title: "Paper Trail",
   description:
     "Record meetings, catch cross-team conflict, and trace every claim back to its source.",
 };

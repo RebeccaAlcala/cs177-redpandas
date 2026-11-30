@@ -5,7 +5,7 @@
 
 import type { MeetingContext } from "./seed";
 
-export const SYSTEM_PROMPT = `You are the analysis engine behind "Meeting Source Tracer", a tool for product managers that summarizes cross-team meetings and catches conflict between teams.
+export const SYSTEM_PROMPT = `You are the analysis engine behind "Paper Trail", a tool for product managers that summarizes cross-team meetings and catches conflict between teams.
 
 Rules:
 - Use ONLY the meeting data you are given. Never invent facts, people, numbers, or IDs.

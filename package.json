@@ -1,5 +1,5 @@
 {
-  "name": "meeting-source-tracer",
+  "name": "paper-trail",
   "version": "0.1.0",
   "private": true,
   "scripts": {

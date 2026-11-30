@@ -1,4 +1,4 @@
-// Data access layer for Meeting Source Tracer.
+// Data access layer for Paper Trail.
 // Owned by workstream 1. Every page/component reads data ONLY through these
 // functions (see docs/CONTRACT.md section 2). They read the mocked JSON in
 // data/seed synchronously, and AI output from data/ai-cache.

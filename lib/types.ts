@@ -1,4 +1,4 @@
-// Shared data model for Meeting Source Tracer.
+// Shared data model for Paper Trail.
 // Owned by workstream 1. Copied from docs/CONTRACT.md. Additive changes only,
 // and only after telling the team.
 
