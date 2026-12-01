@@ -1,4 +1,4 @@
-# Meeting Source Tracer: Prototype Plan
+# Paper Trail: Prototype Plan
 
 **Team:** cs177-redpandas (6 people)
 **Deadline:** Monday, Nov 2 (night). Internal target: submit-ready by Monday 3 PM.

@@ -60,7 +60,7 @@
 
 ## Close (15 sec)
 
-> "Meeting Source Tracer records the meeting, catches the conflict, and traces every claim back to its source, so product managers can stop being the human search engine between teams."
+> "Paper Trail records the meeting, catches the conflict, and traces every claim back to its source, so product managers can stop being the human search engine between teams."
 
 ## If something breaks
 

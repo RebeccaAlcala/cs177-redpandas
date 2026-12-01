@@ -49,7 +49,7 @@ export default async function HomePage() {
               Every decision has a receipt.
             </h1>
             <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              Meeting Source Tracer records meetings, catches cross-team conflict,
+              Paper Trail records meetings, catches cross-team conflict,
               and traces every claim back to its source.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

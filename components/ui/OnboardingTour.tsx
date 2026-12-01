@@ -20,7 +20,7 @@ const STEPS: Step[] = [
   {
     label: "Welcome",
     title: "Turn a messy meeting into a clear record",
-    body: "Meeting Source Tracer pulls the summary, decisions, cross-team conflicts, and sources out of your meetings. Here's the 60-second tour.",
+    body: "Paper Trail pulls the summary, decisions, cross-team conflicts, and sources out of your meetings. Here's the 60-second tour.",
   },
   {
     label: "Step 1",
@@ -83,7 +83,7 @@ export function OnboardingTour() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="How to use Meeting Source Tracer"
+      aria-label="How to use Paper Trail"
       onClick={close}
     >
       <div

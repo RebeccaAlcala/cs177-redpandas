@@ -1,4 +1,4 @@
-# Meeting Source Tracer (cs177-redpandas)
+# Paper Trail (cs177-redpandas)
 
 A prototype website for product managers: record meetings, catch cross-team conflict, and trace every claim back to its source. All data is mocked for the demo.
 

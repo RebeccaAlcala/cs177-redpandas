@@ -1,6 +1,6 @@
 # Instructions for AI coding assistants (Claude Code, Cursor, Copilot, etc.)
 
-This repo is a 6-person school prototype of **Meeting Source Tracer**: a website for product managers that records meetings, catches cross-team conflict, and traces every claim back to its source. Everything is **mocked data**. Deadline: **Monday Nov 2, night** (internal target: Monday 3 PM). Speed and a clean demo matter more than completeness.
+This repo is a 6-person school prototype of **Paper Trail**: a website for product managers that records meetings, catches cross-team conflict, and traces every claim back to its source. Everything is **mocked data**. Deadline: **Monday Nov 2, night** (internal target: Monday 3 PM). Speed and a clean demo matter more than completeness.
 
 ---
 
